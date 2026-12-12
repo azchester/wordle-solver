@@ -29,7 +29,7 @@ function test(name, fn) {
 }
 
 test("common set is official NYT answer list", function () {
-  assert.strictEqual(common.COMMON_WORDS.length, 2469);
+  assert.strictEqual(common.COMMON_WORDS.length, 2470);
   assert.ok(COMMON_SET.DEATH);
   assert.ok(COMMON_SET.ABOUT);
   assert.ok(COMMON_SET.ABACK);
@@ -68,6 +68,7 @@ test("common set is official NYT answer list", function () {
   assert.ok(COMMON_SET.SHEAF); // NYT #1987, 2026-11-27
   assert.ok(COMMON_SET.PEONY); // NYT #1989, 2026-11-29
   assert.ok(COMMON_SET.DORKY); // NYT #1992, 2026-12-02
+  assert.ok(COMMON_SET.AGAVE); // NYT #2002, 2026-12-12
   assert.ok(COMMON_SET.BLING);
   assert.ok(COMMON_SET.LATKE);
   assert.ok(!COMMON_SET.NIKAU); // NYT allowed guess, not an answer
@@ -83,7 +84,7 @@ test("NYT-added answers that were only on the allowed-guess list are categorized
     "MATTE", "MAVEN", "MOMMY", "MOOCH", "MUGGY", "NERVY", "OASIS", "OOMPH",
     "PIOUS", "PRIMP", "PSHAW", "SHILL", "SHRED", "SITAR", "SNAFU", "SPATE",
     "SQUID", "SUEDE", "TAUPE", "TINGE", "TIZZY", "TOADY", "UVULA",
-    "BLING", "LATKE", "ADIEU", "UMAMI", "MOCHI", "HAIKU", "OKAPI", "RUNNY", "CAPON", "TWEEN", "INTEL", "SOUPY", "BEIGE", "LIVEN", "NIFTY", "WAKEN", "PAGER", "MESSY", "RITZY", "USURY", "PEEVE", "STREW", "BUMPY", "UNCAP", "YODEL", "PSYCH", "TRILL", "HOLEY", "DRECK", "GRIST", "SCOOT", "PARCH", "PRATE", "MOXIE", "SNARK", "STENT", "UPEND", "SHEAF", "PEONY", "DORKY"
+    "BLING", "LATKE", "ADIEU", "UMAMI", "MOCHI", "HAIKU", "OKAPI", "RUNNY", "CAPON", "TWEEN", "INTEL", "SOUPY", "BEIGE", "LIVEN", "NIFTY", "WAKEN", "PAGER", "MESSY", "RITZY", "USURY", "PEEVE", "STREW", "BUMPY", "UNCAP", "YODEL", "PSYCH", "TRILL", "HOLEY", "DRECK", "GRIST", "SCOOT", "PARCH", "PRATE", "MOXIE", "SNARK", "STENT", "UPEND", "SHEAF", "PEONY", "DORKY", "AGAVE"
   ];
   added.forEach(function (w) {
     assert.ok(COMMON_SET[w], w + " has been an official NYT answer");
@@ -157,7 +158,7 @@ test("common + exclude plurals default UI combo", function () {
   c.excludePlurals = true;
   var rows = filter.filterWords(WORDS, c, COMMON_SET);
   assert.ok(rows.length > 2000);
-  assert.ok(rows.length <= 2469);
+  assert.ok(rows.length <= 2470);
   assert.ok(rows.length < WORDS.length);
   rows.forEach(function (r) {
     assert.ok(COMMON_SET[r.word]);
